@@ -99,6 +99,25 @@ footer{background:var(--acc);color:var(--accInk);padding:48px 0 32px;text-align:
 .privacy b{display:block;margin-bottom:4px}
 small.c{opacity:.7}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 料金 */
+.cnote{text-align:center;color:var(--sub);margin:-12px 0 28px;font-size:15px}
+.free{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--y);color:#1F2A44;border-radius:20px;padding:18px 22px;margin-bottom:36px}
+.free small{display:block;font-size:13px;font-weight:700}
+.free b{font-size:18px;font-weight:900}
+.free .yen{font-size:32px;font-weight:900}
+.group{margin-bottom:36px}
+.group h3{font-size:22px;font-weight:900;margin:0}
+.group>p{margin:0 0 16px;color:var(--sub);font-size:14px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.price{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 0 var(--line);position:relative;border:3px solid transparent}
+.price h4{margin:0;font-size:17px;font-weight:900}
+.price .yen{font-size:30px;font-weight:900;line-height:1.4}
+.price .yen small{font-size:14px;font-weight:700;margin:0 2px}
+.price p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.7}
+.price.pick{border-color:var(--acc)}
+.osusume{position:absolute;top:-13px;right:16px;background:var(--acc);color:var(--accInk);font-size:12px;font-weight:900;padding:2px 12px;border-radius:999px}
+.notes{font-size:13px;color:var(--sub);margin:0;padding-left:1.3em}
 </style>
 </head>
 <body>
@@ -194,6 +213,37 @@ small.c{opacity:.7}
     </div>
   </section>
 
+  <section id="ryokin" style="padding-top:0">
+    <div class="in">
+      <h2><small>料金</small>まずは無料で、<br>あとは必要な分だけ</h2>
+      <p class="cnote">いまはモニター価格です。<br>一緒に学びながら進めるぶん、<br>お求めやすくしています。</p>
+      <div class="free"><div><small>はじめての方</small><b>無料相談（30分）</b></div><div class="yen">0円</div></div>
+      <div class="group">
+        <h3>スポット</h3>
+        <p>必要なときに、1回ずつ頼めます。</p>
+        <div class="cards">
+          <div class="price"><h4>相談（60分）</h4><div class="yen">3,000<small>円</small></div><p>お店の課題を一緒に整理して、次の一歩を決めます。</p></div>
+          <div class="price"><h4>店頭POP（1枚）</h4><div class="yen">3,000<small>円</small></div><p>目にとまるPOPを作ります。デザインデータでお渡しします。</p></div>
+          <div class="price"><h4>A4チラシ（片面）</h4><div class="yen">10,000<small>円</small></div><p>伝えたいことを整理して、チラシにまとめます。デザインデータでお渡しします。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>サブスク</h3>
+        <p>毎月、伴走しながら一緒に進めます。最低契約期間なし・いつでも解約OK。</p>
+        <div class="cards">
+          <div class="price"><h4>ライト</h4><div class="yen"><small>月</small>10,000<small>円</small></div><p>月1回の相談（60分）＋チャットでの質問</p></div>
+          <div class="price pick"><span class="osusume">おすすめ</span><h4>スタンダード</h4><div class="yen"><small>月</small>15,000<small>円</small></div><p>ライトの内容＋POP制作（月2枚まで）</p></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>表示の金額が、お支払いの総額です。</li>
+        <li>POP・チラシの印刷代は含みません。</li>
+        <li>制作はお受けできる数にかぎりがあります。納期はご相談ください。</li>
+        <li>お申し込みの方法は、無料相談のあとにご案内します。</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="soudan" class="soudan">
     <div class="in">
       <div class="box">
@@ -204,7 +254,7 @@ small.c{opacity:.7}
           <div class="fact"><b>自宅で</b><span>ビデオ通話</span></div>
         </div>
         <a class="btn main" href="https://x.com/sanamaru_office" target="_blank" rel="noopener">Xのメッセージで申し込む</a>
-        <p class="note">申し込みフォームは準備中です。日程はご相談のうえ決めます。<br><b>有料メニューは準備中です。</b></p>
+        <p class="note">申し込みフォームは準備中です。日程はご相談のうえ決めます。</p>
       </div>
     </div>
   </section>
@@ -214,9 +264,10 @@ small.c{opacity:.7}
       <h2><small>FAQ</small>よくある質問</h2>
       <div class="faq">
         <details><summary>相談は本当に無料ですか？</summary><p>はい。30分のオンライン相談は無料です。</p></details>
-        <details><summary>どんなお店が対象ですか？</summary><p>業種は問いません。飲食店、美容室、雑貨店、教室など、小さなお店や個人で事業をしている方が対象です。</p></details>
+        <details><summary>どんなお店が対象ですか？</summary><p>業種は問いません。飲食店、雑貨店、パン屋さん、教室など、小さなお店や個人で事業をしている方が対象です。</p></details>
         <details><summary>相談内容がまとまっていません</summary><p>それで大丈夫です。話しながら一緒に整理していきましょう。</p></details>
         <details><summary>有料サービスをすすめられませんか？</summary><p>無料相談だけで終わっても大丈夫です。無理におすすめすることはありません。</p></details>
+        <details><summary>サブスクはいつでもやめられますか？</summary><p>はい。最低契約期間はなく、いつでも解約できます。</p></details>
         <details><summary>AIやSNSにくわしくなくても大丈夫？</summary><p>大丈夫です。専門用語はできるだけ使わずにお話しします。</p></details>
       </div>
     </div>
