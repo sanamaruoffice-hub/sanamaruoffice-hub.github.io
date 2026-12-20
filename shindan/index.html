@@ -49,16 +49,32 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 <text x="212" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#1F2A44">OPEN</text>
 <path d="M285 12 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" fill="#1F2A44"/>
 </svg>
-<div class="meta"><span>質問は7つ</span><span>約1分</span><span>選ぶだけ</span></div>
+<div class="meta"><span>全7ステージ</span><span>約1分</span><span>選ぶだけ</span></div>
 <p>集客のクセから、あなたのお店のタイプと「次の一歩」がわかります。</p>
-<button class="big" id="go" type="button">診断をはじめる</button>
+<button class="big" id="go" type="button">スタート！</button>
 </section>
 
 <style>
-#quiz[hidden],#result[hidden],#start[hidden]{display:none}
+#quiz[hidden],#result[hidden],#start[hidden],#loading[hidden]{display:none}
 .bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 20px}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
-#q{font-size:23px;line-height:1.35;margin:0 0 18px;font-weight:800}
+.guide{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
+.ava{width:54px;height:54px;flex:none}
+.bubble{position:relative;flex:1;background:var(--soft);border-radius:18px;padding:14px 16px}
+.bubble::before{content:"";position:absolute;left:-9px;top:18px;border:9px solid transparent;border-left:0;border-right-color:var(--soft)}
+#q{font-size:20px;line-height:1.45;margin:0;font-weight:800}
+.bubble.react{animation:boing .4s}
+.bubble.react #q{font-size:24px}
+.opt.picked{border-color:var(--acc);background:var(--acc);color:var(--accInk);animation:boing .4s}
+.opt.picked b{background:var(--accInk);color:var(--acc)}
+@keyframes boing{0%{transform:scale(1)}40%{transform:scale(1.05)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+.load{text-align:center;padding:36px 0 28px}
+.load .ava{width:96px;height:96px;animation:boing 1s infinite}
+.lt{font-size:22px;font-weight:800;margin:16px 0 12px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--acc);animation:bob .9s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}
 .opts{display:grid;gap:12px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:18px;padding:12px 16px;font-size:16px;font-weight:700;transition:transform .15s,border-color .15s}
 .opt:hover{border-color:var(--acc);transform:translateY(-2px)}
@@ -68,14 +84,21 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 <section id="quiz" class="card" hidden>
 <span class="tag" id="count"></span>
 <div class="bar"><i id="fill" style="width:0"></i></div>
-<h2 id="q"></h2>
+<div class="guide"><svg class="ava" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="20" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44">さな</text><text x="20" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44">まる</text></svg><div class="bubble" id="bubble" aria-live="polite"><h2 id="q"></h2></div></div>
 <div class="opts" id="opts"></div>
 <button class="back" id="back" type="button">← ひとつ戻る</button>
 </section>
 
+<section id="loading" class="card" hidden>
+<div class="load"><svg class="ava" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="20" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44">さな</text><text x="20" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44">まる</text></svg><p class="lt">結果を発表します…</p><div class="dots"><i></i><i></i><i></i></div></div>
+</section>
+
 <style>
 #result h2{font-size:32px;line-height:1.15;margin:4px 0 6px;font-weight:800}
-.badge{display:block;width:150px;height:150px;margin:6px auto 12px}
+.badge{display:block;width:150px;height:150px;margin:6px auto 12px;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+#tname{animation:rise .5s .25s both}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .lead{margin:0 0 18px;color:var(--sub)}
 .steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .steps li{background:var(--soft);border-radius:16px;padding:12px 14px 12px 48px;position:relative;font-weight:700}
@@ -129,16 +152,18 @@ E:{n:"伸びしろたっぷりタイプ",d:"これから仕組みを作ってい
 };
 const $=i=>document.getElementById(i);
 let st={screen:"start",i:0,a:[],memo:"",sent:false};
-const show=()=>{["start","quiz","result"].forEach(s=>$(s).hidden=st.screen!==s);if(st.screen==="quiz")drawQ();if(st.screen==="result")drawR();scrollTo(0,0)};
-const drawQ=()=>{const x=Q[st.i];$("count").textContent="質問 "+(st.i+1)+" / "+Q.length;$("fill").style.width=(st.i/Q.length*100)+"%";$("q").textContent=x.q;$("opts").innerHTML=x.o.map((o,k)=>'<button class="opt" type="button" data-k="'+k+'"><b>'+"ABCD"[k]+"</b>"+o[0]+"</button>").join("");$("back").hidden=st.i===0};
+const R=["わかる〜！","なるほど！","それ、よくあります","いいですね！","ふむふむ…","次で最後です！"];
+let busy=false;
+const show=()=>{["start","quiz","loading","result"].forEach(s=>$(s).hidden=st.screen!==s);if(st.screen==="quiz")drawQ();if(st.screen==="result")drawR();scrollTo(0,0)};
+const drawQ=()=>{const x=Q[st.i];$("bubble").classList.remove("react");$("count").textContent="ステージ "+(st.i+1)+" / "+Q.length;$("fill").style.width=(st.i/Q.length*100)+"%";$("q").textContent=x.q;$("opts").innerHTML=x.o.map((o,k)=>'<button class="opt" type="button" data-k="'+k+'"><b>'+"ABCD"[k]+"</b>"+o[0]+"</button>").join("");$("back").hidden=st.i===0};
 const type=()=>{const p={A:0,B:0,C:0,D:0,E:0};st.a.forEach((k,i)=>{const w=Q[i].o[k][1];for(const t in w)p[t]+=w[t]});return "CDBAE".split("").reduce((m,t)=>p[t]>p[m]?t:m,"C")};
 const drawR=()=>{const t=type(),r=T[t];$("icon").innerHTML='<svg class="badge" viewBox="0 0 150 150" aria-hidden="true">'+ic[t]+"</svg>";$("tname").textContent=r.n;$("tdesc").textContent=r.d;$("tsteps").innerHTML=r.s.map(s=>"<li>"+s+"</li>").join("");const txt="私のお店は「"+r.n+"」でした！\nあなたのお店も1分で診断 → https://sanamaruoffice-hub.github.io/shindan/\n#小さなお店の集客タイプ診断 @sanamaru_office";$("share").href="https://x.com/intent/post?text="+encodeURIComponent(txt)};
 const save=()=>window.claude?.hot?.snapshot?.(()=>st);
 $("go").addEventListener("click",()=>{st={screen:"quiz",i:0,a:[],memo:"",sent:false};show();save()});
-$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;st.a[st.i]=+b.dataset.k;if(st.i<Q.length-1){st.i++;drawQ()}else{st.screen="result";show()}save()});
-$("back").addEventListener("click",()=>{if(st.i>0){st.i--;st.a.length=st.i;drawQ();save()}});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||busy)return;busy=true;st.a[st.i]=+b.dataset.k;b.classList.add("picked");$("q").textContent=st.i===Q.length-1?"おつかれさまでした！":R[st.i%R.length];$("bubble").classList.add("react");$("fill").style.width=((st.i+1)/Q.length*100)+"%";setTimeout(()=>{busy=false;if(st.i<Q.length-1){st.i++;drawQ()}else{st.screen="loading";show();setTimeout(()=>{st.screen="result";show();save()},1700)}save()},700)});
+$("back").addEventListener("click",()=>{if(!busy&&st.i>0){st.i--;st.a.length=st.i;drawQ();save()}});
 $("again").addEventListener("click",()=>{st={screen:"start",i:0,a:[],memo:"",sent:false};show();save()});
-const start=d=>{if(d&&d.screen)st=d;show()};
+const start=d=>{if(d&&d.screen)st=d;if(st.screen==="loading")st.screen="result";show()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
