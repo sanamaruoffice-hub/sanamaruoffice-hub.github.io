@@ -101,22 +101,37 @@ small.c{opacity:.7}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 料金 */
-.cnote{text-align:center;color:var(--sub);margin:-12px 0 28px;font-size:15px}
-.free{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--y);color:#1F2A44;border-radius:20px;padding:18px 22px;margin-bottom:36px}
-.free small{display:block;font-size:13px;font-weight:700}
-.free b{font-size:18px;font-weight:900}
-.free .yen{font-size:32px;font-weight:900}
-.group{margin-bottom:36px}
-.group h3{font-size:22px;font-weight:900;margin:0}
-.group>p{margin:0 0 16px;color:var(--sub);font-size:14px}
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.price{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 0 var(--line);position:relative;border:3px solid transparent}
-.price h4{margin:0;font-size:17px;font-weight:900}
-.price .yen{font-size:30px;font-weight:900;line-height:1.4}
-.price .yen small{font-size:14px;font-weight:700;margin:0 2px}
-.price p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.7}
-.price.pick{border-color:var(--acc)}
-.osusume{position:absolute;top:-13px;right:16px;background:var(--acc);color:var(--accInk);font-size:12px;font-weight:900;padding:2px 12px;border-radius:999px}
+.cnote{text-align:center;color:var(--sub);margin:-12px 0 24px;font-size:15px}
+.flow{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flow li{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 4px 0 var(--line);position:relative}
+.flow li+li::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--sub);border-right:0}
+.fn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1F2A44;font-weight:900;font-size:14px}
+.flow b{display:block;font-size:16px;font-weight:900;margin-top:4px;line-height:1.4}
+.flow small{display:block;font-size:12px;color:var(--sub);line-height:1.4}
+.choice{display:grid;gap:20px;grid-template-columns:1fr;margin-bottom:24px}
+@media(min-width:760px){.choice{grid-template-columns:1fr 1.3fr;align-items:start}}
+.plan{background:var(--card);border-radius:24px;padding:22px 20px;box-shadow:0 6px 0 var(--line)}
+.ph{margin-bottom:10px}
+.ph .q{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.ph h3{font-size:26px;font-weight:900;margin:6px 0 0;line-height:1.3}
+.ph small{font-size:13px;color:var(--sub);font-weight:700}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 0;border-bottom:2px dotted var(--line);font-weight:700}
+.menu li:last-child{border-bottom:0}
+.menu b{font-size:22px;font-weight:900;white-space:nowrap}
+.menu b small,.cmp b small{font-size:13px;margin-left:1px}
+.cmp{width:100%;border-collapse:collapse;text-align:center}
+.cmp th,.cmp td{padding:10px 4px;border-bottom:2px dotted var(--line)}
+.cmp tbody th{text-align:left;font-weight:700;font-size:14px;line-height:1.4}
+.cmp thead th{font-size:15px;font-weight:900;vertical-align:bottom}
+.cmp thead th:last-child,.cmp td:last-child{background:var(--soft)}
+.cmp thead th:last-child{border-radius:14px 14px 0 0}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp tr:last-child td:last-child{border-radius:0 0 14px 14px}
+.cmp em{display:block;font-style:normal;font-size:11px;background:var(--acc);color:var(--accInk);border-radius:999px;padding:0 8px;margin:0 auto 4px;width:max-content}
+.cmp td b{font-size:19px;font-weight:900;white-space:nowrap}
+.ok{font-size:20px;font-weight:900}
+.no{color:var(--sub)}
 .notes{font-size:13px;color:var(--sub);margin:0;padding-left:1.3em}
 </style>
 </head>
@@ -215,30 +230,38 @@ small.c{opacity:.7}
   <section id="ryokin" style="padding-top:0">
     <div class="in">
       <h2><small>料金</small>まずは無料で、<br>あとは必要な分だけ</h2>
-      <p class="cnote">いまはモニター価格です。<br>一緒に学びながら進めるぶん、<br>お求めやすくしています。</p>
-      <div class="free"><div><small>はじめての方</small><b>無料相談（30分）</b></div><div class="yen">0円</div></div>
-      <div class="group">
-        <h3>スポット</h3>
-        <p>必要なときに、1回ずつ頼めます。</p>
-        <div class="cards">
-          <div class="price"><h4>相談（60分）</h4><div class="yen">3,000<small>円</small></div><p>お店の課題を一緒に整理して、次の一歩を決めます。</p></div>
-          <div class="price"><h4>店頭POP（1枚）</h4><div class="yen">3,000<small>円</small></div><p>目にとまるPOPを作ります。デザインデータでお渡しします。</p></div>
-          <div class="price"><h4>A4チラシ（片面）</h4><div class="yen">10,000<small>円</small></div><p>伝えたいことを整理して、チラシにまとめます。デザインデータでお渡しします。</p></div>
+      <p class="cnote">いまはモニター価格です。</p>
+      <ol class="flow">
+        <li><span class="fn">1</span><b>無料相談</b><small>30分・0円</small></li>
+        <li><span class="fn">2</span><b>選ぶ</b><small>1回だけ？<br>毎月？</small></li>
+        <li><span class="fn">3</span><b>スタート</b><small>申し込みは<br>相談のあと</small></li>
+      </ol>
+      <div class="choice">
+        <div class="plan">
+          <div class="ph"><span class="q">1回だけ頼みたい</span><h3>スポット</h3></div>
+          <ul class="menu">
+            <li><span>相談（60分）</span><b>3,000<small>円</small></b></li>
+            <li><span>店頭POP（1枚）</span><b>3,000<small>円</small></b></li>
+            <li><span>A4チラシ（片面）</span><b>10,000<small>円</small></b></li>
+          </ul>
         </div>
-      </div>
-      <div class="group">
-        <h3>サブスク</h3>
-        <p>毎月、伴走しながら一緒に進めます。最低契約期間なし・いつでも解約OK。</p>
-        <div class="cards">
-          <div class="price"><h4>ライト</h4><div class="yen"><small>月</small>10,000<small>円</small></div><p>月1回の相談（60分）＋チャットでの質問</p></div>
-          <div class="price pick"><span class="osusume">おすすめ</span><h4>スタンダード</h4><div class="yen"><small>月</small>15,000<small>円</small></div><p>ライトの内容＋POP制作（月2枚まで）</p></div>
+        <div class="plan">
+          <div class="ph"><span class="q">毎月いっしょに進めたい</span><h3>サブスク</h3><small>最低契約期間なし・いつでも解約OK</small></div>
+          <table class="cmp">
+            <thead><tr><th></th><th>ライト</th><th><em>おすすめ</em>スタンダード</th></tr></thead>
+            <tbody>
+              <tr><th>月額</th><td><b>10,000<small>円</small></b></td><td><b>15,000<small>円</small></b></td></tr>
+              <tr><th>相談<br>（月1回60分）</th><td class="ok">○</td><td class="ok">○</td></tr>
+              <tr><th>チャットで質問</th><td class="ok">○</td><td class="ok">○</td></tr>
+              <tr><th>POP制作</th><td class="no">ー</td><td><b>月2枚</b></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <ul class="notes">
         <li>表示の金額が、お支払いの総額です。</li>
-        <li>POP・チラシの印刷代は含みません。</li>
+        <li>POP・チラシはデザインデータでお渡しします（印刷代は含みません）。</li>
         <li>制作はお受けできる数にかぎりがあります。納期はご相談ください。</li>
-        <li>お申し込みの方法は、無料相談のあとにご案内します。</li>
       </ul>
     </div>
   </section>
