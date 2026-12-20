@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>さなまるオフィス｜小さなお店の集客相談</title>
+<meta name="description" content="現場20年の経験で、小さなお店の「困った」を一緒に整理します。30分の無料オンライン相談と、1分でできる集客タイプ診断。">
+<meta name="claude:search" content="さなまるオフィスのホームページ試作。小さなお店の集客相談をしている「さなまる」の1ページのサイトで、黄色と紺の配色。お悩み、相談の進め方、集客タイプ診断への入口、自己紹介、30分の無料オンライン相談、よくある質問、note・X・Instagramへのリンクを載せています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--y:light-dark(#FFC83D,#1a2236);--y2:light-dark(#FFDA7A,#252f47);--paper:light-dark(#FFFBF0,#151c2d);
+--card:light-dark(#ffffff,#252f47);--ink:light-dark(#1F2A44,#f4f1e8);--sub:light-dark(#4a5470,#c9cddb);
+--acc:light-dark(#1F2A44,#FFC83D);--accInk:light-dark(#ffffff,#1F2A44);--soft:light-dark(#FFF4D6,#313c58);--line:light-dark(#efe3bf,#3c4866)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.in{max-width:960px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(24px,6vw,34px);line-height:1.4;font-weight:900;margin:0 0 28px;text-align:center}
+h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.1em;margin-bottom:4px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 28px;border-radius:999px;font-weight:900;font-size:17px;text-decoration:none;border:3px solid var(--acc)}
+.btn.main{background:var(--acc);color:var(--accInk)}
+.btn.sub{background:var(--card);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ヘッダー */
+.bar{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.bar .btn{min-height:40px;padding:6px 16px;font-size:14px;border-width:2px}
+
+/* ファーストビュー */
+.hero{background:var(--y);position:relative;overflow:hidden;padding:56px 0 88px;text-align:center}
+.hero .deco{position:absolute;border-radius:50%;background:var(--y2)}
+.hero .spark{position:absolute;fill:var(--ink)}
+.hero .in{position:relative}
+.hero .pre{font-size:clamp(22px,6vw,34px);font-weight:700;margin:0}
+.hero h1{font-size:clamp(68px,20vw,132px);line-height:1.1;font-weight:900;margin:0 0 20px;letter-spacing:.02em}
+.pill{display:inline-block;background:var(--acc);color:var(--accInk);font-weight:700;font-size:clamp(15px,4vw,20px);padding:10px 22px;border-radius:999px;margin-bottom:32px}
+
+/* お悩み */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.nayami{background:var(--card);border-radius:24px;padding:20px 10px;text-align:center;box-shadow:0 6px 0 var(--line)}
+.nayami svg{width:64px;height:64px}
+.nayami p{margin:8px 0 0;font-weight:700;font-size:15px;line-height:1.6}
+.lead{text-align:center;margin:32px 0 0;font-weight:700;font-size:18px}
+.lead b{background:linear-gradient(transparent 60%,var(--y) 60%)}
+
+/* 進め方 */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
+.steps li{background:var(--card);border-radius:24px;padding:28px 22px 24px;position:relative;box-shadow:0 6px 0 var(--line)}
+.steps .n{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--y);color:#1F2A44;font-weight:900;font-size:22px;margin-bottom:12px}
+.steps h3{margin:0 0 6px;font-size:20px;font-weight:900}
+.steps p{margin:0;color:var(--sub)}
+
+/* 診断 */
+.shindan{background:var(--acc);color:var(--accInk);border-radius:32px;padding:40px 24px;text-align:center;position:relative;overflow:hidden}
+.shindan h2{color:inherit;margin-bottom:12px}
+.shindan p{margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.chip{border:2px solid currentColor;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.shindan .btn{background:var(--y);color:#1F2A44;border-color:var(--y)}
+
+/* 自己紹介 */
+.about{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media(min-width:720px){.about{grid-template-columns:220px 1fr}}
+.about svg{width:180px;height:180px;margin:0 auto;display:block}
+.about h3{font-size:24px;font-weight:900;margin:0 0 8px}
+.about p{margin:0 0 12px}
+
+/* 無料相談 */
+.soudan{background:var(--y);}
+.box{background:var(--card);border-radius:32px;padding:36px 22px;text-align:center;box-shadow:0 8px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 28px}
+.fact{background:var(--soft);border-radius:18px;padding:14px 6px}
+.fact b{display:block;font-size:clamp(20px,5vw,26px);font-weight:900;line-height:1.3}
+.fact span{font-size:13px;color:var(--sub);font-weight:700}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+
+/* よくある質問 */
+.faq{max-width:720px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--card);border-radius:18px;padding:0 20px;box-shadow:0 4px 0 var(--line)}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font-weight:900;color:#1F2A44;background:var(--y);border-radius:50%;width:28px;height:28px;flex:none;display:grid;place-items:center;font-size:15px}
+details p{margin:0 0 18px 38px;color:var(--sub)}
+
+/* フッター */
+footer{background:var(--acc);color:var(--accInk);padding:48px 0 32px;text-align:center}
+.sns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.sns a{display:inline-flex;align-items:center;gap:6px;border:2px solid currentColor;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:700}
+.privacy{max-width:640px;margin:0 auto 20px;font-size:13px;opacity:.85;text-align:left}
+.privacy b{display:block;margin-bottom:4px}
+small.c{opacity:.7}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="さなまるオフィス トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="20" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44" font-family="Noto Sans JP,Noto Sans CJK JP,sans-serif">さな</text><text x="20" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2A44" font-family="Noto Sans JP,Noto Sans CJK JP,sans-serif">まる</text></svg>
+      さなまるオフィス
+    </a>
+    <a class="btn main" href="#soudan">無料相談</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="deco" style="width:340px;height:340px;right:-120px;top:-140px"></div>
+    <div class="deco" style="width:260px;height:260px;left:-110px;bottom:-150px"></div>
+    <svg class="spark" style="right:9%;top:22%;width:44px" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L25 15 L40 20 L25 25 L20 40 L15 25 L0 20 L15 15Z"/></svg>
+    <svg class="spark" style="left:7%;top:8%;width:26px" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L25 15 L40 20 L25 25 L20 40 L15 25 L0 20 L15 15Z"/></svg>
+    <svg class="spark" style="right:16%;bottom:16%;width:22px" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L25 15 L40 20 L25 25 L20 40 L15 25 L0 20 L15 15Z"/></svg>
+    <div class="in">
+      <p class="pre">小さなお店の</p>
+      <h1>集客相談</h1>
+      <div class="pill">現場20年の経験で「困った」を一緒に整理</div>
+      <div class="btns">
+        <a class="btn main" href="#soudan">30分の無料相談</a>
+        <a class="btn sub" href="#shindan">1分で集客タイプ診断</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="in">
+      <h2><small>こんなお悩み</small>こんな「困った」<br>ありませんか？</h2>
+      <div class="grid">
+        <div class="nayami">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#FFF4D6"/><path d="M18 50h36M22 50V30h28v20M18 30l18-12 18 12" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 50v-10h8v10" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/></svg>
+          <p>お客様が<br>なかなか増えない</p>
+        </div>
+        <div class="nayami">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#FFF4D6"/><rect x="24" y="14" width="24" height="44" rx="5" fill="none" stroke="#1F2A44" stroke-width="4"/><path d="M33 31a4 4 0 1 1 5 4v4" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="46" r="2.5" fill="#1F2A44"/></svg>
+          <p>SNSに何を<br>投稿すればいいか<br>分からない</p>
+        </div>
+        <div class="nayami">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#FFF4D6"/><path d="M50 30a15 15 0 1 0 2 10" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/><path d="M52 20v11h-11" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>一度来たお客様が<br>また来てくれない</p>
+        </div>
+        <div class="nayami">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#FFF4D6"/><circle cx="36" cy="38" r="18" fill="none" stroke="#1F2A44" stroke-width="4"/><path d="M36 28v10l7 5M30 14h12" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/></svg>
+          <p>忙しくて<br>集客まで<br>手が回らない</p>
+        </div>
+      </div>
+      <p class="lead">うまく言葉にできなくても大丈夫。<br><b>まずは話すところから</b>始めましょう。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="in">
+      <h2><small>相談の進め方</small>3ステップで一緒に整理</h2>
+      <ol class="steps">
+        <li><div class="n">1</div><h3>気軽に話す</h3><p>まとまっていなくて大丈夫。思っていることを、そのまま聞かせてください。</p></li>
+        <li><div class="n">2</div><h3>一緒に見つける</h3><p>お話やお客様の声をもとに、本当の課題がどこにあるかを一緒に探します。</p></li>
+        <li><div class="n">3</div><h3>できることから</h3><p>今日からできる一歩を決めます。必要なら、その先も伴走します。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="shindan" style="padding-top:0">
+    <div class="in">
+      <div class="shindan">
+        <h2>まずは1分、<br>集客タイプ診断</h2>
+        <p>ゲーム感覚で答えるだけ。<br>あなたのお店の集客タイプと、最初の一歩が分かります。</p>
+        <div class="chips"><span class="chip">質問は7つ</span><span class="chip">5つのタイプ</span><span class="chip">無料</span></div>
+        <a class="btn" href="https://claude.ai/artifact/8X7ixjRcwHbxjVC8vEc6K8" target="_blank" rel="noopener">診断をはじめる</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="in">
+      <h2><small>自己紹介</small>さなまるです</h2>
+      <div class="about">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" rx="200" fill="#FFC83D"/><circle cx="200" cy="200" r="168" fill="#fff"/><text x="200" y="190" text-anchor="middle" font-size="118" font-weight="900" fill="#1F2A44" font-family="Noto Sans JP,Noto Sans CJK JP,sans-serif">さな</text><text x="200" y="318" text-anchor="middle" font-size="118" font-weight="900" fill="#1F2A44" font-family="Noto Sans JP,Noto Sans CJK JP,sans-serif">まる</text><path d="M330 30 L338 54 L362 62 L338 70 L330 94 L322 70 L298 62 L322 54Z" fill="#1F2A44"/></svg>
+        <div>
+          <h3>現場20年。<br>「困った」を聞くのが仕事でした。</h3>
+          <p>店舗の現場で20年、集客やPOPづくり、お客様の声を聞く仕事に向き合ってきました。</p>
+          <p>小さなお店の集客に、ひとつの正解はありません。だからこそ、まずはお話を聞いて、お店ごとの「困った」を一緒に整理するところから始めます。</p>
+          <p>必要なところでは、AIも「手間を減らす道具」として使います。むずかしい話はしませんので、安心してください。</p>
+          <p>私自身も、相談してくださる方と一緒に学びながら進めています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="soudan" class="soudan">
+    <div class="in">
+      <div class="box">
+        <h2><small>無料オンライン相談</small>まずは30分、<br>話してみませんか？</h2>
+        <div class="facts">
+          <div class="fact"><b>30分</b><span>時間</span></div>
+          <div class="fact"><b>無料</b><span>料金</span></div>
+          <div class="fact"><b>自宅で</b><span>ビデオ通話</span></div>
+        </div>
+        <a class="btn main" href="https://x.com/sanamaru_office" target="_blank" rel="noopener">Xのメッセージで申し込む</a>
+        <p class="note">申し込みフォームは準備中です。日程はご相談のうえ決めます。<br><b>有料メニューは準備中です。</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="in">
+      <h2><small>FAQ</small>よくある質問</h2>
+      <div class="faq">
+        <details><summary>相談は本当に無料ですか？</summary><p>はい。30分のオンライン相談は無料です。</p></details>
+        <details><summary>どんなお店が対象ですか？</summary><p>業種は問いません。飲食店、美容室、雑貨店、教室など、小さなお店や個人で事業をしている方が対象です。</p></details>
+        <details><summary>相談内容がまとまっていません</summary><p>それで大丈夫です。話しながら一緒に整理していきましょう。</p></details>
+        <details><summary>有料サービスをすすめられませんか？</summary><p>無料相談だけで終わっても大丈夫です。無理におすすめすることはありません。</p></details>
+        <details><summary>AIやSNSにくわしくなくても大丈夫？</summary><p>大丈夫です。専門用語はできるだけ使わずにお話しします。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="sns">
+      <a href="https://note.com/sanamaru_office" target="_blank" rel="noopener">note</a>
+      <a href="https://x.com/sanamaru_office" target="_blank" rel="noopener">X</a>
+      <a href="https://www.instagram.com/sanamaru_office/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="privacy">
+      <b>個人情報の取り扱いについて</b>
+      ご相談でお預かりした情報は、ご相談への対応とご連絡のためだけに使います。ご本人の同意なく第三者に渡すことはありません。
+    </div>
+    <small class="c">© 2026 さなまるオフィス</small>
+  </div>
+</footer>
+
+</body>
+</html>
