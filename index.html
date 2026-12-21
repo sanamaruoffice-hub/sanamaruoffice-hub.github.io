@@ -220,6 +220,7 @@ fieldset.fl{display:block}
 .thanks h3{font-size:22px;margin:0 0 8px}
 .thanks p{margin:0 0 8px;color:var(--sub)}
 .thanks .small{font-size:13px}
+.thanks .book{width:100%;max-width:420px;margin:8px auto 14px;font-size:18px}
 .shikumi{margin:28px auto 0;max-width:560px;border:2px dashed var(--line);border-radius:22px;padding:18px 14px}
 .sk-h{margin:0 0 12px;font-weight:900;font-size:15px}
 .sk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:none}
@@ -394,7 +395,7 @@ fieldset.fl{display:block}
           <table class="cmp">
             <thead><tr><th></th><th>ライト</th><th><em>おすすめ</em>スタンダード</th></tr></thead>
             <tbody>
-              <tr><th>月額</th><td><b>10,000<small>円</small></b></td><td><b>15,000<small>円</small></b></td></tr>
+              <tr><th>月額</th><td><b>5,000<small>円</small></b></td><td><b>9,800<small>円</small></b></td></tr>
               <tr><th>相談<br>（月1回60分）</th><td class="ok">○</td><td class="ok">○</td></tr>
               <tr><th>チャットで質問</th><td class="ok">○</td><td class="ok">○</td></tr>
               <tr><th>POP制作</th><td class="no">ー</td><td><b>月2枚</b></td></tr>
@@ -417,7 +418,7 @@ fieldset.fl{display:block}
         <div class="facts">
           <div class="fact"><b>30分</b><span>時間</span></div>
           <div class="fact"><b>無料</b><span>料金</span></div>
-          <div class="fact"><b>自宅で</b><span>ビデオ通話</span></div>
+          <div class="fact"><b>自宅で</b><span>Google Meet</span></div>
         </div>
 
         <form id="mform" class="mf" novalidate>
@@ -445,17 +446,6 @@ fieldset.fl{display:block}
 
           <label class="fl"><span>くわしく<i>任意</i></span>
             <textarea name="detail" rows="3" maxlength="2000" placeholder="まとまっていなくて大丈夫です"></textarea></label>
-
-          <label class="fl"><span>ご希望の日時<em>必須</em></span>
-            <textarea name="date" rows="2" required maxlength="400" placeholder="候補を2〜3つ　例）平日の夜、1/10(土)の午前"></textarea></label>
-
-          <fieldset class="fl"><legend>相談の方法<em>必須</em></legend>
-            <div class="chips">
-              <label><input type="radio" name="method" value="Google Meet" required><span>Google Meet</span></label>
-              <label><input type="radio" name="method" value="Zoom"><span>Zoom</span></label>
-              <label><input type="radio" name="method" value="どちらでもOK"><span>どちらでもOK</span></label>
-            </div>
-          </fieldset>
 
           <label class="fl"><span>集客タイプ診断の結果<i>任意</i></span>
             <select name="type">
@@ -489,8 +479,9 @@ fieldset.fl{display:block}
         <div class="thanks" id="mthanks" hidden>
           <div class="ok">✓</div>
           <h3>お申し込みありがとうございます！</h3>
-          <p>確認のメールをお送りしました。<br>日程のご連絡まで、少しだけお待ちください。</p>
-          <p class="small">メールが届かないときは、迷惑メールフォルダもご確認ください。</p>
+          <p><b>続けて、相談の日時を選んでください。</b><br>Google Meetのリンクが自動で届きます。</p>
+          <a class="btn main book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0DKhbFR4Rwar3h2b9zPESzjCrOXMkLZl9s46qvRjI9at17X2mUddhSdbn3VzvHAlSENatpnFQX?gv=true" target="_blank" rel="noopener">📅 日時を選ぶ</a>
+          <p class="small">合う日時がないときは、こちらから候補をメールでお送りします。<br>確認メールが届かないときは、迷惑メールフォルダもご確認ください。</p>
         </div>
 
         <div class="shikumi">
@@ -498,7 +489,7 @@ fieldset.fl{display:block}
           <ol class="sk">
             <li><span>📨</span>送信</li>
             <li><span>📊</span>一覧に記録</li>
-            <li><span>✉️</span>お礼メール</li>
+            <li><span>📅</span>日時を予約</li>
             <li><span>🔔</span>私に通知</li>
           </ol>
           <p class="sk-n">ぜんぶ自動。Googleの無料ツール（GAS）で作っています。お店の予約や問い合わせにも使えます。</p>
@@ -553,14 +544,12 @@ fieldset.fl{display:block}
     if(!el.shop.value.trim())miss.push('お店の業種');
     const nayami=[...f.querySelectorAll('input[name=nayami]:checked')].map(x=>x.value);
     if(!nayami.length)miss.push('困っていること');
-    if(!el.date.value.trim())miss.push('ご希望の日時');
-    if(!f.querySelector('input[name=method]:checked'))miss.push('相談の方法');
     if(!el.agree.checked)miss.push('情報の取り扱いへの同意');
     if(miss.length){show('入力をご確認ください：'+miss.join('、'));return;}
     const body=new URLSearchParams();
-    ['website','name','email','shop','detail','date','type','source'].forEach(k=>body.set(k,el[k].value.trim()));
+    ['website','name','email','shop','detail','type','source'].forEach(k=>body.set(k,el[k].value.trim()));
     body.set('nayami',nayami.join(' / '));
-    body.set('method',f.querySelector('input[name=method]:checked').value);
+    body.set('method','Google Meet');body.set('date','予約ページで選択');
     body.set('agree','同意します');
     btn.disabled=true;btn.textContent='送信しています…';
     try{
