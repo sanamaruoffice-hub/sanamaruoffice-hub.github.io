@@ -118,7 +118,7 @@ h3{font-size:18px;margin:0 0 10px}
 <ol class="steps" id="tsteps"></ol>
 <div class="actions">
 <a class="big" id="share" href="#" target="_blank" rel="noopener">結果をXでシェアする</a>
-<a class="big ghost" href="../#soudan">30分の無料相談をする</a>
+<a class="big ghost" id="soudanLink" href="../#soudan">30分の無料相談をする</a>
 <a class="big ghost" href="https://note.com/sanamaru_office" target="_blank" rel="noopener">さなまるのnoteを読む</a>
 </div>
 <button class="again" id="again" type="button">もう一度診断する</button>
@@ -157,7 +157,7 @@ let busy=false;
 const show=()=>{["start","quiz","loading","result"].forEach(s=>$(s).hidden=st.screen!==s);if(st.screen==="quiz")drawQ();if(st.screen==="result")drawR();scrollTo(0,0)};
 const drawQ=()=>{const x=Q[st.i];$("bubble").classList.remove("react");$("count").textContent="ステージ "+(st.i+1)+" / "+Q.length;$("fill").style.width=(st.i/Q.length*100)+"%";$("q").textContent=x.q;$("opts").innerHTML=x.o.map((o,k)=>'<button class="opt" type="button" data-k="'+k+'"><b>'+"ABCD"[k]+"</b>"+o[0]+"</button>").join("");$("back").hidden=st.i===0};
 const type=()=>{const p={A:0,B:0,C:0,D:0,E:0};st.a.forEach((k,i)=>{const w=Q[i].o[k][1];for(const t in w)p[t]+=w[t]});return "CDBAE".split("").reduce((m,t)=>p[t]>p[m]?t:m,"C")};
-const drawR=()=>{const t=type(),r=T[t];$("icon").innerHTML='<svg class="badge" viewBox="0 0 150 150" aria-hidden="true">'+ic[t]+"</svg>";$("tname").textContent=r.n;$("tdesc").textContent=r.d;$("tsteps").innerHTML=r.s.map(s=>"<li>"+s+"</li>").join("");const txt="私のお店は「"+r.n+"」でした！\nあなたのお店も1分で診断 → https://sanamaruoffice-hub.github.io/shindan/\n#小さなお店の集客タイプ診断 @sanamaru_office";$("share").href="https://x.com/intent/post?text="+encodeURIComponent(txt)};
+const drawR=()=>{const t=type(),r=T[t];$("icon").innerHTML='<svg class="badge" viewBox="0 0 150 150" aria-hidden="true">'+ic[t]+"</svg>";$("tname").textContent=r.n;$("soudanLink").href="../?type="+encodeURIComponent(r.n)+"#soudan";$("tdesc").textContent=r.d;$("tsteps").innerHTML=r.s.map(s=>"<li>"+s+"</li>").join("");const txt="私のお店は「"+r.n+"」でした！\nあなたのお店も1分で診断 → https://sanamaruoffice-hub.github.io/shindan/\n#小さなお店の集客タイプ診断 @sanamaru_office";$("share").href="https://x.com/intent/post?text="+encodeURIComponent(txt)};
 const save=()=>window.claude?.hot?.snapshot?.(()=>st);
 $("go").addEventListener("click",()=>{st={screen:"quiz",i:0,a:[],memo:"",sent:false};show();save()});
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||busy)return;busy=true;st.a[st.i]=+b.dataset.k;b.classList.add("picked");$("q").textContent=st.i===Q.length-1?"おつかれさまでした！":R[st.i%R.length];$("bubble").classList.add("react");$("fill").style.width=((st.i+1)/Q.length*100)+"%";setTimeout(()=>{busy=false;if(st.i<Q.length-1){st.i++;drawQ()}else{st.screen="loading";show();setTimeout(()=>{st.screen="result";show();save()},1700)}save()},700)});
