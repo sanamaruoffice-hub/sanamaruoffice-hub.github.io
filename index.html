@@ -318,15 +318,87 @@ fieldset.fl{display:block}
 @keyframes badge{0%,70%,100%{transform:none}78%{transform:translateY(-5px) rotate(-3deg)}88%{transform:translateY(0) rotate(2deg)}}
 .js .shikumi.show .sk li{animation:pass 4.8s infinite;animation-delay:calc(var(--i)*.7s)}
 @keyframes pass{0%,22%,100%{transform:none;box-shadow:0 0 0 0 transparent}7%,14%{transform:translateY(-5px);box-shadow:0 0 0 3px #FFC83D}}
-@media (prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
-.shutter{transform:scaleY(0)}
-.js .rv,.js .vis .sq,.js .mk::before,.peek>div{opacity:1;transform:none}
-.js .vis .notes3 .sq{transform:rotate(var(--r))}
-.js .lead b{background-size:100% 38%}
-.roll,.hint{display:none}
-}
+section{position:relative;isolation:isolate;overflow-x:clip}
+.orb{position:absolute;z-index:-1;border-radius:50%;background:light-dark(#FFEFC2,#222c45);animation:orb var(--t,9s) ease-in-out infinite;pointer-events:none}
+.orb.ring{background:none;border:5px solid light-dark(#FFE3A0,#2c3856)}
+.soudan .orb{background:var(--y2)}.soudan .orb.ring{background:none;border-color:var(--y2)}
+@keyframes orb{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-26px)}66%{transform:translate(-14px,16px)}}
+.cloud{position:absolute;fill:#fff;opacity:.7;animation:cloud var(--t) linear infinite;left:0;width:var(--w);pointer-events:none}
+@keyframes cloud{0%{transform:translateX(-140px)}100%{transform:translateX(100vw)}}
+.hero .in{z-index:1}
+.hero h1 span{animation:drop .7s var(--pop) both,wave1 5s ease-in-out infinite;animation-delay:calc(var(--i)*.09s + .1s),calc(var(--i)*.12s + 3s)}
+@keyframes wave1{0%,16%,100%{translate:0 0}8%{translate:0 -14px}}
+.ball{display:block;width:34px;height:40px;margin:0 auto 6px;animation:ball .9s cubic-bezier(.35,0,.65,1) infinite alternate}
+.ball svg{width:100%;height:100%;overflow:visible;display:block}
+@keyframes ball{0%{transform:translateY(5px) scale(1.12,.86)}25%{transform:translateY(2px) scale(1)}100%{transform:translateY(-13px) scale(.97,1.03)}}
+.js h2 .ch{display:inline-block;opacity:0;transform:translateY(22px) rotate(10deg) scale(.6)}
+.js h2.show .ch{opacity:1;transform:none;transition:opacity .2s,transform .55s var(--pop);transition-delay:calc(var(--i)*.035s)}
+h2.show .ch{animation:wave2 6s ease-in-out infinite;animation-delay:calc(var(--i)*.07s + 2.5s)}
+@keyframes wave2{0%,12%,100%{translate:0 0}6%{translate:0 -7px}}
+.nayami.show,.steps li.show,.flow li.show,.facts .fact{animation:fl 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0)*-.9s)}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.steps li.show .n,.fn{animation:num 4.2s ease-in-out infinite;animation-delay:calc(var(--d,0)*.5s + 1s)}
+@keyframes num{0%,24%,100%{scale:1}8%{scale:1.28}16%{scale:.94}}
+.road{position:relative;height:84px;border-bottom:4px dotted light-dark(#1F2A44,#55627f);overflow:clip;margin:0 0 64px}
+.road>div{position:absolute;bottom:0;left:0;display:flex;gap:16px;animation:road var(--t,15s) linear infinite}
+.road.back>div{animation-name:road2}
+.road .hop{width:46px}.road .kid{width:32px;align-self:flex-end}
+@keyframes road{0%{transform:translateX(-300px)}100%{transform:translateX(100vw)}}
+@keyframes road2{0%{transform:translateX(100vw)}100%{transform:translateX(-300px)}}
+.about svg.show{animation:hello 1.1s .1s var(--pop),roly 5s 1.4s ease-in-out infinite}
+@keyframes roly{0%,100%{rotate:-7deg;translate:-8px 0}50%{rotate:7deg;translate:8px 0}}
+.vis.play .sq{animation:glow 6s ease-in-out infinite;animation-delay:calc(var(--s)*2.2s + 1.6s)}
+@keyframes glow{0%,14%,100%{scale:1}6%{scale:var(--g,1.09)}}
+.mk li,.kadai,.next li{--g:1.035}
+.phone{animation:fl 3.8s ease-in-out infinite}
+.flowrap{position:relative;margin-top:72px}
+.guide{position:absolute;bottom:100%;left:0;width:33.33%;display:flex;justify-content:center;animation:guide 9s infinite;pointer-events:none}
+.guide>div{width:44px}
+@keyframes guide{0%,22%{transform:translateX(0);animation-timing-function:ease-in-out}33%,55%{transform:translateX(100%);animation-timing-function:ease-in-out}66%,90%{transform:translateX(200%);opacity:1}96%{transform:translateX(200%);opacity:0}97%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+.choice{gap:64px;padding-top:44px}
+@media(min-width:760px){.choice{gap:20px}}
+.plan{position:relative}
+.onplan{position:absolute;bottom:100%;right:26px;display:flex;gap:4px;margin-bottom:-5px;pointer-events:none}
+.onplan>div{width:44px}
+.js .plan .menu li{opacity:0;transform:translateX(-26px)}
+.js .plan.show .menu li{opacity:1;transform:none;transition:opacity .3s,transform .5s var(--pop);transition-delay:calc(var(--i)*.13s + .35s)}
+.plan.show .menu b,.plan.show .cmp td b{display:inline-block;animation:num2 5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s + 2s)}
+@keyframes num2{0%,14%,100%{scale:1}7%{scale:1.14}}
+.wv{height:26px;overflow:hidden;margin-bottom:-1px;position:relative}
+.wv svg{display:block;height:100%;width:2400px;animation:wv 7s linear infinite}
+@keyframes wv{to{transform:translateX(-400px)}}
+.onbox{position:absolute;bottom:100%;left:0;right:0;display:flex;justify-content:space-between;padding:0 34px;margin-bottom:-5px;pointer-events:none}
+.onbox>div{width:56px}
+.box{position:relative}
+.soudan{padding-top:104px}
+.bow{animation:bow 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bow{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.mf .btn.main,.shindan .btn,.hero .btns .btn.main{position:relative;overflow:hidden}
+.mf .btn.main::after,.shindan .btn::after,.hero .btns .btn.main::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46px;background:rgba(255,255,255,.38);transform:translateX(-120px) skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120px) skewX(-20deg)}85%,100%{transform:translateX(620px) skewX(-20deg)}}
+.shindan .btn{animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{scale:1}15%{scale:1.06}25%{scale:.99}}
+.chips input:checked+span{animation:bump .4s var(--pop)}
+.faq details.show summary::before{animation:qq 4.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.4s)}
+@keyframes qq{0%,18%,100%{transform:none}5%{transform:translateY(-6px) rotate(-14deg)}12%{transform:rotate(12deg)}}
+details[open] p{animation:rise .4s ease-out}
+footer{position:relative;overflow:clip}
+footer .road{border-color:currentColor;margin:-24px 0 36px}
+footer .l1,footer .l2{stroke:var(--accInk)}
+.twk{position:absolute;width:16px;fill:var(--y);animation:tw 2.6s ease-in-out infinite;animation-delay:var(--dl)}
+.sns a{animation:fl 3s ease-in-out infinite}.sns a:nth-child(2){animation-delay:-1s}.sns a:nth-child(3){animation-delay:-2s}
+.mv{display:block;margin:0 auto 16px;background:none;border:2px solid currentColor;border-radius:999px;color:inherit;font:700 13px/1.4 inherit;font-family:inherit;padding:8px 16px;min-height:40px;cursor:pointer}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm .shutter{transform:scaleY(0)}
+.calm.js .rv,.calm.js .vis .sq,.calm.js .mk::before,.calm.js h2 .ch,.calm.js .plan .menu li,.calm .peek>div{opacity:1;transform:none}
+.calm.js .vis .notes3 .sq{transform:rotate(var(--r))}
+.calm.js .lead b{background-size:100% 38%}
+.calm .roll,.calm .cloud{display:none}
+.calm .hint{margin-left:18px}
+.calm .road>div,.calm .road.back>div{position:static;justify-content:center;height:100%;align-items:flex-end}
 </style>
+<script>(()=>{let v=new URLSearchParams(location.search).get('ugoki');try{v=v||localStorage.getItem('ugoki')}catch(_){}if(v!=='on'&&(v==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('calm')})()</script>
 </head>
 <body>
 
@@ -687,7 +759,7 @@ fieldset.fl{display:block}
 </script>
 <script>
 (()=>{
-const R=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=document.documentElement,calm=R.classList.contains('calm');
 const N='#1F2A44',C={y:'#FFC83D',c:'#FF7A59',t:'#3DB8A5',w:'#ffffff',b:'#8EC5F0'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const wear={
@@ -698,6 +770,7 @@ leaf:`<path d="M30 9V1M30 3q8-9 15-4-4 9-15 4z" fill="${C.t}" stroke="${N}" stro
 bag:`<path d="M46 42v-4a4 4 0 0 1 8 0v4" fill="none" stroke="${N}" stroke-width="3"/><path d="M41 42h18v15H41z" fill="#fff" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`,
 none:''};
 const maru=(col,w='none',dir=0,extra='')=>`<svg class="maru" viewBox="0 -8 60 74" aria-hidden="true"><path class="l1" d="M22 52v11" stroke="${N}" stroke-width="5" stroke-linecap="round"/><path class="l2" d="M38 52v11" stroke="${N}" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="32" r="24" fill="${C[col]}" stroke="${N}" stroke-width="4"/><g transform="translate(${dir*4} 0)"><g class="eyes" fill="${N}"><circle cx="21" cy="30" r="3.200"/><circle cx="39" cy="30" r="3.200"/></g><path d="M25 38q5 6 10 0" fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"/><circle cx="14.500" cy="37" r="3" fill="#FF9C8A" opacity=".75"/><circle cx="45.500" cy="37" r="3" fill="#FF9C8A" opacity=".75"/></g>${wear[w]}${extra}</svg>`;
+window.maru=maru;
 const burst=(x,y,n=26,pow=1)=>{ if(calm)return;
 const cs=[C.c,C.t,'#fff',N,C.b];
 for(let i=0;i<n;i++){const e=document.createElement('i');e.className='bit';const s=6+Math.random()*7;
@@ -735,7 +808,7 @@ const kinds=[['c','bag'],['w','hat'],['t','none'],['b','bow'],['w','leaf'],['t',
 const add=(col,w,dir)=>{const e=document.createElement('div');e.className='walker';e.innerHTML=`<div>${maru(col,w,dir)}</div>`;st.append(e);return e;};
 const boing=()=>{shop.animate([{transform:'scale(1)'},{transform:'scale(1.045,.95)'},{transform:'scale(.98,1.03)'},{transform:'scale(1)'}],{duration:380});
 $$('.noren path').forEach((p,i)=>p.animate([{transform:'rotate(0)'},{transform:'rotate(14deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],{duration:600,delay:i*50}));};
-const come=(fast)=>{ if(live>14)return;live++;const side=k%2?1:-1,m=kinds[k++%kinds.length],e=add(m[0],m[1],-side),from=side*(st.clientWidth/2+40);
+const come=(fast)=>{ if(live>14||R.classList.contains('calm'))return;live++;const side=k%2?1:-1,m=kinds[k++%kinds.length],e=add(m[0],m[1],-side),from=side*(st.clientWidth/2+40);
 e.firstChild.className='hop';
 e.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${side*6}px)`}],{duration:Math.abs(from)/(fast?260:135)*1000,fill:'forwards'}).onfinish=()=>{boing();
 e.animate([{transform:`translateX(${side*6}px)`,opacity:1},{transform:'translate(0,-6px) scale(.72)',opacity:0}],{duration:260,fill:'forwards'}).onfinish=()=>{e.remove();live--;};};};
@@ -744,13 +817,62 @@ const stand=()=>wait.forEach(([c,w,d,x],i)=>{if(Math.abs(x)+24>st.clientWidth/2)
 if(!calm)e.firstChild.animate([{transform:'translateY(30px) scale(0)'},{transform:'none'}],{duration:450,delay:i*140,easing:'cubic-bezier(.2,1.5,.4,1)',fill:'backwards'});});
 if(calm)stand();
 else{
-let n=0;const next=()=>{if(document.hidden||scrollY>innerHeight){setTimeout(next,900);return;}come();n++;if(n==3)hint.classList.add('on');if(n<8)setTimeout(next,1150);else setTimeout(stand,2600);};
+let n=0;const next=()=>{if(document.hidden||scrollY>innerHeight){setTimeout(next,900);return;}come();n++;if(n==3)hint.classList.add('on');if(n==8)setTimeout(stand,2600);setTimeout(next,n<8?1150:3200);};
 setTimeout(next,1300);
 }
 shop.addEventListener('click',()=>{hint.classList.remove('on');const b=shop.getBoundingClientRect();boing();burst(b.left+b.width/2,b.top+20,30);if(!calm)for(let i=0;i<8;i++)setTimeout(()=>come(true),i*130);});
 }
 const th=$('#mthanks');
 if(th)new MutationObserver(()=>{if(!th.hidden)setTimeout(()=>{const b=th.getBoundingClientRect();burst(b.left+b.width/2,b.top+60,60,1.500);},450);}).observe(th,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+(()=>{
+const R=document.documentElement,calm=R.classList.contains('calm'),maru=window.maru;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const mk=(c,h='',t='div')=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;e.setAttribute('aria-hidden','true');return e;};
+const face=['c','t','y','b','w'];
+$$('main h2').forEach((h,n)=>{let i=0;const label=h.innerText.replace(/\s+/g,' ');
+[...h.childNodes].forEach(x=>{if(x.nodeType!==3||!x.textContent.trim())return;const w=document.createElement('span');w.setAttribute('aria-hidden','true');
+[...x.textContent.trim()].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=ch;w.append(s);});
+const v=document.createElement('span');v.textContent=x.textContent;v.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';x.replaceWith(v,w);});
+if(!h.closest('.shindan,.box'))h.prepend(mk('ball',maru(face[n%5],['leaf','hat','none','bow','glass'][n%5]),'span'));
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('show');}}),{threshold:.3});
+$$('main h2').forEach(h=>io.observe(h));
+const spots=[[-46,12,130,'',10],[88,30,70,'ring',8],[-20,70,64,'ring',11],[84,78,150,'',12]];
+$$('main section').forEach((s,n)=>spots.forEach(([x,y,w,c,t],i)=>{const o=mk('orb '+c);o.style.cssText=`${x<0?'left':'right'}:${x<0?x:-w*.35}px;top:${(y+n*7)%88}%;width:${w}px;height:${w}px;--t:${t+n%3}s;animation-delay:${-i*2.3-n}s`;s.append(o);}));
+const hero=$('.hero');
+[[96,92,26,0],[250,64,34,-17],[330,80,42,-30]].forEach(([y,w,t,d])=>{const c=mk('');c.innerHTML=`<svg class="cloud" viewBox="0 0 100 46" style="top:${y}px;--w:${w}px;--t:${t}s;animation-delay:${d}s"><path d="M20 46a18 18 0 1 1 6-35 24 24 0 0 1 44-1 18 18 0 1 1 8 36z"/></svg>`;hero.insertBefore(c.firstChild,hero.querySelector('.in'));});
+const team=[[['c','bag'],['w','hat'],['t','none'],['y','leaf']],[['b','bow'],['c','none'],['w','glass']],[['t','leaf'],['c','bow'],['b','hat'],['y','none']]];
+const road=(k,back,t)=>{const d=back?-1:1,r=mk('road'+(back?' back':''),'<div>'+team[k].map(([c,w],i)=>`<div class="hop${i==team[k].length-1?' kid':''}" style="animation-delay:${-i*.13}s">${maru(c,w,d)}</div>`).join('')+'</div>');r.style.setProperty('--t',t+'s');return r;};
+const sec=s=>$(s)&&$(s).closest('section');
+if(sec('.about'))sec('.about').before(road(0,false,13));
+if($('#ryokin'))$('#ryokin').before(road(1,true,12));
+const ft=$('footer');ft.prepend(road(2,false,14));
+[[8,30,0],[86,22,-.8],[74,66,-.4],[94,84,-2]].forEach(([x,y,d])=>{const s=mk('');s.innerHTML=`<svg class="twk" viewBox="0 0 40 40" style="left:${x}%;top:${y}%;--dl:${d}s"><path d="M20 0 L25 15 L40 20 L25 25 L20 40 L15 25 L0 20 L15 15Z"/></svg>`;ft.append(s.firstChild);});
+const fl=$('.flow');if(fl){const g=mk('guide',`<div class="hop">${maru('c','bag',1)}</div>`),w=document.createElement('div');w.className='flowrap';fl.before(w);w.append(g,fl);}
+$$('.fn').forEach((e,i)=>e.style.setProperty('--d',i*3));
+$$('.plan').forEach((p,i)=>{p.append(mk('onplan',(i?[['t','leaf'],['y','bow']]:[['b','hat']]).map((m,j)=>`<div class="bow" style="animation-delay:${-j*.5-i*.3}s">${maru(m[0],m[1])}</div>`).join('')));
+$$('.menu li',p).forEach((l,j)=>l.style.setProperty('--i',j));$$('.cmp tbody tr',p).forEach((l,j)=>l.style.setProperty('--i',j));});
+$$('.fact').forEach((e,i)=>e.style.setProperty('--d',i));
+$$('.faq details').forEach((e,i)=>e.style.setProperty('--i',i));
+const box=$('#soudan .box');
+if(box)box.append(mk('onbox',`<div class="bow">${maru('c','bow',1)}</div><div class="bow" style="animation-delay:-.7s">${maru('t','hat',-1)}</div>`));
+const wave=(fill)=>{let d='M0 14';for(let i=0;i<12;i++)d+=' q50 -26 100 0 t100 0';const w=mk('wv',`<svg viewBox="0 0 2400 26" preserveAspectRatio="none"><path d="${d} V26 H0z" style="fill:${fill}"/></svg>`);return w;};
+if($('#soudan'))$('#soudan').before(wave('var(--y)'));
+ft.before(wave('var(--acc)'));
+const ph=$('.phone');
+if(ph&&!calm)setInterval(()=>{const b=$$('.st',ph).slice(1);if(!b.every(x=>x.textContent=='お礼済み')||ph.closest('.off'))return;
+b.forEach((s,i)=>{s.textContent='お礼を送る';s.className='st send bump';setTimeout(()=>{s.textContent='お礼済み';s.className='st done bump';},1500+i*900);});},6500);
+const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px'});
+$$('.hero,main section,.road,.wv,footer').forEach(e=>po.observe(e));
+const save=v=>{try{localStorage.setItem('ugoki',v);}catch(_){}};
+const start=()=>{save('on');const u=new URL(location.href);u.searchParams.set('ugoki','on');u.hash='';location.replace(u);};
+if(calm){const h=$('#hint');h.textContent='▶ タップで動く！';h.classList.add('on');$('#shop').addEventListener('click',start);}
+const b=document.createElement('button');b.type='button';b.className='mv';b.textContent=calm?'▶ 動きをつける':'動きを止める';
+b.onclick=()=>{if(R.classList.contains('calm'))start();else{save('off');R.classList.add('calm');b.textContent='▶ 動きをつける';}};
+$('footer small.c').before(b);
 })();
 </script>
 </body>
