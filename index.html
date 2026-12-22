@@ -12,6 +12,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="さなまる">
 <meta name="theme-color" content="#FFC83D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="さなまるオフィス">
+<meta property="og:url" content="https://sanamaruoffice-hub.github.io/">
+<meta property="og:title" content="さなまるオフィス｜小さなお店の集客相談">
+<meta property="og:description" content="小さなお店の「困った」を一緒に整理します。30分の無料相談と、1分でできる集客タイプ診断。">
+<meta property="og:image" content="https://sanamaruoffice-hub.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Yusei+Magic&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -397,6 +406,13 @@ footer .l1,footer .l2{stroke:var(--accInk)}
 .calm .roll,.calm .cloud{display:none}
 .calm .hint{margin-left:18px}
 .calm .road>div,.calm .road.back>div{position:static;justify-content:center;height:100%;align-items:flex-end}
+/* お客様の声（準備中） */
+.koe{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.koe li{border:3px dashed var(--line);border-radius:24px;padding:20px 20px 22px;text-align:center}
+.koe b{display:block;font-size:18px;font-weight:900;margin-top:10px}
+.koe .jun{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 14px;font-size:13px;font-weight:700}
+.koe p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.koen{max-width:620px;margin:22px auto 0;text-align:center;color:var(--sub)}
 </style>
 <script>(()=>{let v=new URLSearchParams(location.search).get('ugoki');try{v=v||localStorage.getItem('ugoki')}catch(_){}if(v!=='on'&&(v==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('calm')})()</script>
 </head>
@@ -585,7 +601,7 @@ footer .l1,footer .l2{stroke:var(--accInk)}
           <table class="cmp">
             <thead><tr><th></th><th>ライト</th><th><em>おすすめ</em>スタンダード</th></tr></thead>
             <tbody>
-              <tr><th>月額</th><td><b>5,000<small>円</small></b></td><td><b>9,800<small>円</small></b></td></tr>
+              <tr><th>月額</th><td><b>5,000<small>円</small></b></td><td><b>8,000<small>円</small></b></td></tr>
               <tr><th>相談<br>（月1回60分）</th><td class="ok">○</td><td class="ok">○</td></tr>
               <tr><th>チャットで質問</th><td class="ok">○</td><td class="ok">○</td></tr>
               <tr><th>POP制作</th><td class="no">ー</td><td><b>月2枚</b></td></tr>
@@ -689,7 +705,19 @@ footer .l1,footer .l2{stroke:var(--accInk)}
     </div>
   </section>
 
-  <section>
+  <section id="koe">
+    <div class="in">
+      <h2><small>お客様の声</small>最初の声を、<br>お待ちしています</h2>
+      <ul class="koe">
+        <li><span class="jun">準備中</span><b>相談する前</b><p>どんなことに困っていたか</p></li>
+        <li><span class="jun">準備中</span><b>相談してみて</b><p>どんな気づきがあったか</p></li>
+        <li><span class="jun">準備中</span><b>これからの方へ</b><p>同じように悩むお店へひとこと</p></li>
+      </ul>
+      <p class="koen">まだ始めたばかりです。実際に相談された方の声を、ご本人の許可をいただいてから載せていきます。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
     <div class="in">
       <h2><small>FAQ</small>よくある質問</h2>
       <div class="faq">
